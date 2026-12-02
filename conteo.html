@@ -462,6 +462,12 @@
     // ----- Tarjeta especial de BARRIL -----
     function crearTarjetaBarril(prod) {
       const densidad = parseFloat(prod.densidad) || 0;
+      const kgPorBarril = LITROS_POR_BARRIL * densidad;
+      // Si densidad = 1, el barril se mide directo en kg (ej. RS14 = 120 kg):
+      // la nota lo dice en kg, sin hablar de litros. Si no, muestra la conversion.
+      const notaBarril = (densidad === 1)
+        ? ("Cada barril cerrado = " + fmt(kgPorBarril) + " kg")
+        : ("Cada barril cerrado = " + LITROS_POR_BARRIL + " L × " + densidad + " (densidad) = " + fmt(kgPorBarril) + " kg");
       const card = document.createElement("div");
       card.className = "card-prod barril";
       card.id = "card-" + prod.id;
@@ -475,7 +481,7 @@
 
         '<label class="campo-label" for="cerrados-' + prod.id + '">Barriles cerrados (completos)</label>' +
         '<input class="piezas" id="cerrados-' + prod.id + '" type="number" inputmode="decimal" step="any" min="0" placeholder="0" />' +
-        '<div class="nota-calc">Cada barril cerrado = ' + LITROS_POR_BARRIL + ' L × ' + densidad + ' (densidad) = ' + fmt(LITROS_POR_BARRIL * densidad) + ' kg</div>' +
+        '<div class="nota-calc">' + notaBarril + '</div>' +
 
         '<div class="barril-seccion">' +
           '<div class="barril-titulo">Barriles abiertos (pesar cada uno, en kg)</div>' +
